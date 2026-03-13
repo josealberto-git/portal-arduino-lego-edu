@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>EduTech Lab</title>
+
+<script src="https://unpkg.com/blockly/blockly.min.js"></script>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#111;
+color:white;
+}
+
+header{
+background:#222;
+padding:15px;
+text-align:center;
+font-size:24px;
+}
+
+nav{
+background:#333;
+padding:10px;
+text-align:center;
+}
+
+nav button{
+margin:5px;
+padding:10px 20px;
+border:none;
+background:#555;
+color:white;
+cursor:pointer;
+}
+
+section{
+display:none;
+padding:20px;
+}
+
+.active{
+display:block;
+}
+
+canvas{
+background:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>EduTech Lab</header>
+
+<nav>
+<button onclick="show('games')">Jogos</button>
+<button onclick="show('lego')">Programar LEGO</button>
+<button onclick="show('arduino')">Programar Arduino</button>
+</nav>
+
+<section id="games" class="active">
+<h2>Jogo: Pegue o Quadrado</h2>
+
+<canvas id="game" width="400" height="400"></canvas>
+
+<script>
+let canvas = document.getElementById("game");
+let ctx = canvas.getContext("2d");
+
+let x = 200;
+let y = 200;
+
+document.addEventListener("keydown",e=>{
+if(e.key=="ArrowUp") y-=10;
+if(e.key=="ArrowDown") y+=10;
+if(e.key=="ArrowLeft") x-=10;
+if(e.key=="ArrowRight") x+=10;
+draw();
+})
+
+function draw(){
+ctx.clearRect(0,0,400,400);
+ctx.fillStyle="red";
+ctx.fillRect(x,y,30,30);
+}
+
+draw();
+</script>
+
+</section>
+
+<section id="lego">
+
+<h2>Criar Programação LEGO (Blocos)</h2>
+
+<div id="blocklyDiv" style="height:400px;width:100%;"></div>
+
+<xml id="toolbox" style="display:none">
+<block type="controls_repeat_ext"></block>
+<block type="logic_compare"></block>
+<block type="math_number"></block>
+<block type="text"></block>
+</xml>
+
+<button onclick="runCode()">Gerar Código</button>
+
+<pre id="output"></pre>
+
+<script>
+var workspace = Blockly.inject('blocklyDiv',{
+toolbox: document.getElementById('toolbox')
+});
+
+function runCode(){
+var code = Blockly.JavaScript.workspaceToCode(workspace);
+document.getElementById("output").textContent = code;
+}
+</script>
+
+</section>
+
+<section id="arduino">
+
+<h2>Programar Arduino</h2>
+
+<textarea id="code" style="width:100%;height:300px;">
+void setup() {
+pinMode(13, OUTPUT);
+}
+
+void loop() {
+digitalWrite(13, HIGH);
+delay(1000);
+digitalWrite(13, LOW);
+delay(1000);
+}
+</textarea>
+
+<br><br>
+
+<button onclick="download()">Baixar Código</button>
+
+<script>
+function download(){
+let text = document.getElementById("code").value;
+let blob = new Blob([text],{type:"text/plain"});
+let a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "arduino.ino";
+a.click();
+}
+</script>
+
+</section>
+
+<script>
+
+function show(id){
+
+document.querySelectorAll("section").forEach(s=>{
+s.classList.remove("active")
+})
+
+document.getElementById(id).classList.add("active")
+
+}
+
+</script>
+
+</body>
+</html>
